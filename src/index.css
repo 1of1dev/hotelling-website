@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+
+  /* Deep forest green */
+  --color-forest-50: #f1f5f2;
+  --color-forest-100: #dce7df;
+  --color-forest-200: #b9cfbf;
+  --color-forest-300: #8fb19a;
+  --color-forest-400: #5f8b6d;
+  --color-forest-500: #3f6e50;
+  --color-forest-600: #2f5840;
+  --color-forest-700: #254634;
+  --color-forest-800: #1d3829;
+  --color-forest-900: #162c20;
+  --color-forest-950: #0d1c14;
+
+  /* Warm off-white + natural beige */
+  --color-cream: #faf7f2;
+  --color-sand-50: #f8f4ec;
+  --color-sand-100: #f3ece1;
+  --color-sand-200: #e8dcc8;
+  --color-sand-300: #d9c6a5;
+  --color-sand-400: #c4a97f;
+  --color-sand-500: #a98c60;
+
+  /* Muted gold accents */
+  --color-gold-200: #ecdcb3;
+  --color-gold-300: #dcc48a;
+  --color-gold-400: #c9a85c;
+  --color-gold-500: #b08d43;
+  --color-gold-600: #8f7134;
+
+  /* Charcoal text */
+  --color-ink-300: #a3a09a;
+  --color-ink-400: #7d7a74;
+  --color-ink-500: #5e5b56;
+  --color-ink-600: #45433f;
+  --color-ink-700: #34322f;
+  --color-ink-800: #2b2a28;
+  --color-ink-900: #1f1e1c;
+
+  --shadow-soft: 0 1px 2px rgb(29 56 41 / 0.04), 0 8px 24px -8px rgb(29 56 41 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(29 56 41 / 0.05), 0 24px 48px -16px rgb(29 56 41 / 0.25);
+
+  --animate-shimmer: shimmer 1.6s infinite linear;
+  @keyframes shimmer {
+    from { background-position: -400px 0; }
+    to { background-position: 400px 0; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-cream font-sans text-ink-800;
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    @apply bg-gold-300/60 text-forest-950;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold-500;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.6;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.22em] text-gold-500;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, #efe8dc 0px, #f8f4ec 160px, #efe8dc 320px);
+    background-size: 800px 100%;
+    @apply animate-shimmer rounded-xl;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #d9c6a5 transparent;
+  }
+}
